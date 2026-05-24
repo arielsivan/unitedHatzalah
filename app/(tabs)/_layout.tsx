@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
+import * as React from 'react';
 import { I18nManager } from 'react-native';
 
 import { Colors } from '@/constants/Colors';
@@ -23,9 +23,21 @@ export default function TabLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: Colors.accent,
-          tabBarInactiveTintColor: 'gray',
-          tabBarStyle: { backgroundColor: Colors.white },
+          tabBarActiveTintColor: Colors.purple,
+          tabBarInactiveTintColor: Colors.gray,
+          tabBarStyle: {
+            backgroundColor: Colors.white,
+            borderTopWidth: 1,
+            borderTopColor: Colors.border,
+            paddingTop: 5,
+            paddingBottom: 5,
+            height: 60,
+            shadowColor: Colors.purple,
+            shadowOffset: { width: 0, height: -2 },
+            shadowOpacity: 0.1,
+            shadowRadius: 8,
+            elevation: 10,
+          },
 
           // Align items to have label before icon
           tabBarItemStyle: {
@@ -35,38 +47,55 @@ export default function TabLayout() {
           tabBarLabelStyle: {
             marginRight: 6, // Space between label and icon
             fontSize: 12,
+            fontWeight: '500',
           },
         }}
       >
-        {/* אירועים (Events) Tab */}
+        {/* Upload Content Tab - NEW */}
         <Tabs.Screen
-          name="events"
+          name="upload"
           options={{
-            title: 'אירועים',
+            title: 'העלאה',
             tabBarIcon: ({ color }) => (
-              <Ionicons name="calendar" size={24} color={color} />
+              <Ionicons name="cloud-upload" size={24} color={color} />
             ),
           }}
         />
 
-        {/* קהילה (Community) Tab */}
+        {/* My Content Tab - NEW */}
         <Tabs.Screen
-          name="community"
+          name="my-content"
           options={{
-            title: 'קהילה',
+            title: 'הקבצים שלי',
             tabBarIcon: ({ color }) => (
-              <Ionicons name="people" size={24} color={color} />
+              <Ionicons name="document-text" size={24} color={color} />
             ),
           }}
         />
-        {/* פרופיל (Profile) Tab */}
+
+        {/* דיונים ושאלות (Discussions) Tab */}
+        <Tabs.Screen
+          name="community"
+          options={{
+            title: 'דיונים',
+            tabBarIcon: ({ color }) => (
+              <Ionicons name="chatbubbles" size={24} color={color} />
+            ),
+          }}
+        />
+
+        {/* Hide events tab */}
+        <Tabs.Screen
+          name="events"
+          options={{
+            href: null,
+          }}
+        />
+        {/* פרופיל (Profile) Tab - HIDDEN, moved to settings */}
         <Tabs.Screen
           name="profile"
           options={{
-            title: 'פרופיל',
-            tabBarIcon: ({ color }) => (
-              <Ionicons name="person" size={24} color={color} />
-            ),
+            href: null,
           }}
         />
 
@@ -91,14 +120,11 @@ export default function TabLayout() {
             ),
           }}
         />
-        {/* SOS (emergency) Tab */}
+        {/* SOS (emergency) Tab - HIDDEN */}
         <Tabs.Screen
           name="emergency"
           options={{
-            title: 'ראשי',
-            tabBarIcon: ({ color }) => (
-              <MaterialIcons name="sos" size={24} color={color} />
-            ),
+            href: null,
           }}
         />
       </Tabs>
